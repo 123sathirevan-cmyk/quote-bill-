@@ -8,27 +8,31 @@
 :root{--bg:#f3f5fa;--cd:#fff;--tx:#18202f;--mu:#667086;--ac:#2f5bea;--bd:#dbe0ec;--rd:#d33;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151c;--cd:#1b2030;--tx:#e8ecf5;--mu:#98a1b8;--ac:#6f8dff;--bd:#2c3348;--rd:#ff7b7b}}
 :root[data-theme="dark"]{--bg:#12151c;--cd:#1b2030;--tx:#e8ecf5;--mu:#98a1b8;--ac:#6f8dff;--bd:#2c3348;--rd:#ff7b7b}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 "Noto Sans Tamil",system-ui,sans-serif}
-#app{max-width:760px;margin:0 auto;padding:12px 12px 90px}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%;text-size-adjust:100%}*{box-sizing:border-box}
+body{margin:0;min-height:100%;overflow-x:hidden;background:var(--bg);color:var(--tx);font:15px/1.45 "Noto Sans Tamil",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+#app{width:100%;max-width:760px;margin:0 auto;padding:10px 12px calc(24px + env(safe-area-inset-bottom,0px))}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;background:var(--bg);padding:8px 0}
-nav button{flex:1;padding:10px 4px;font-weight:700}nav .on{background:var(--ac);color:#fff;border-color:var(--ac)}
+nav button{flex:1;min-width:0;padding:10px 4px;font-weight:700;white-space:nowrap}nav .on{background:var(--ac);color:#fff;border-color:var(--ac)}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
-button{font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;cursor:pointer}
+button{font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;cursor:pointer;touch-action:manipulation}
 button.p{background:var(--ac);color:#fff;border-color:var(--ac)}button.d{color:var(--rd)}
-.c{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.c{min-width:0;background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:clamp(10px,3vw,14px);margin-bottom:12px}
 h2{font-size:16px;margin:0 0 8px}label{display:block;font-size:12px;color:var(--mu);margin:8px 0 3px}
-input,select,textarea{font:inherit;width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx)}
-.r{display:flex;gap:8px}.r>*{flex:1;min-width:0}
-.it{display:grid;grid-template-columns:3fr 1.1fr 1.3fr auto;gap:6px;margin-bottom:6px}
+input,select,textarea{font:inherit;font-size:16px;min-width:0;max-width:100%;width:100%;padding:10px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx)}
+textarea{resize:vertical}
+.r{display:flex;gap:8px;min-width:0}.r>*{flex:1;min-width:0}
+.it{display:grid;grid-template-columns:minmax(0,3fr) minmax(48px,1.1fr) minmax(72px,1.3fr) auto;gap:6px;margin-bottom:6px;min-width:0}
+.it>*{min-width:0}
 .row{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--bd);flex-wrap:wrap}.row:first-child{border-top:0}
-.row small{display:block;color:var(--mu)}.a{display:flex;gap:6px;flex-wrap:wrap}.a button{padding:6px 10px;font-size:13px}
-.tot{font-weight:800;margin:8px 0}.ban{background:var(--ac);color:#fff;border-radius:10px;padding:8px 12px;margin-bottom:10px}
-.ov{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;padding:calc(12px + env(safe-area-inset-top,0px)) 12px 30px}
+.row small{display:block;color:var(--mu)}.a{display:flex;gap:6px;flex-wrap:wrap}.a button{padding:7px 10px;font-size:13px}
+.tot{font-weight:800;margin:8px 0;overflow-wrap:anywhere}.ban{background:var(--ac);color:#fff;border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.ov{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(24px + env(safe-area-inset-bottom,0px))}
 .ov img{width:100%;max-width:760px;display:block;margin:0 auto 10px;border-radius:6px;background:#fff}
-.tb{max-width:760px;margin:0 auto 10px;display:flex;gap:8px}.tb button{flex:1}
+.tb{width:100%;max-width:760px;margin:0 auto 10px;display:flex;gap:8px}.tb button{flex:1;min-width:0}
 #toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:12px;border-radius:12px;z-index:30;display:none;text-align:center}
-.lg{max-height:50px;display:block;margin-top:6px}
+.lg{max-height:50px;max-width:100%;object-fit:contain;display:block;margin-top:6px}
+@media(max-width:380px){#app{padding-left:8px;padding-right:8px}.it{grid-template-columns:minmax(0,1fr) 54px 78px 34px;gap:4px}.it input{padding:8px 5px;font-size:14px}.r{gap:6px}.c{padding:10px}nav{gap:4px}nav button{font-size:13px;padding:9px 2px}}
+@media(min-width:761px){#app{padding-top:18px}}
 </style></head><body><div id="app"></div><div id="ov"></div><div id="toast"></div>
 <script>
 const $=s=>document.querySelector(s),A=$('#app');
