@@ -64,6 +64,7 @@ function vNew(){
  <div class="c"><h2>Customer (optional)</h2><input list="cl" placeholder="Name" data-f="cust.name" data-cu="1" value="${E(F.cust.name)}"><datalist id="cl">${D.cus.map(c=>`<option value="${E(c.name)}">`).join('')}</datalist>
  <div class="r" style="margin-top:6px"><input placeholder="Address" data-f="cust.addr" value="${E(F.cust.addr)}"><input placeholder="Phone" data-f="cust.phone" value="${E(F.cust.phone)}"></div></div>
  <div class="c"><h2>Items (optional)</h2><div class="r"><div><label>Unit</label><input data-f="unit" value="${E(F.unit)}"></div><div></div></div>
+ ${F.type!=='Quotation'?'<label>Quick add road-marking work</label><div class="a">'+['Edge Line','Zebra Crossing','Pedestrian Crossing','Speed Breaker','Center Line','Stop Line','Arrows / Symbols'].map(w=>'<button type="button" data-act="addwork" data-work="'+w+'">＋ '+w+'</button>').join('')+'</div>':''}
  ${F.items.map((x,i)=>`<div class="it"><input placeholder="Work / description" data-f="items.${i}.d" value="${E(x.d)}"><input type="number" inputmode="decimal" placeholder="Qty" data-f="items.${i}.q" value="${x.q}"><input type="number" inputmode="decimal" placeholder="Rate ₹" data-f="items.${i}.r" value="${x.r}"><button class="d" data-act="del" data-i="${i}">✕</button></div>`).join('')}
  <button data-act="add">＋ Add item</button><div class="tot" id="tot"></div></div>
  <div class="c"><label>Terms &amp; conditions <span style="text-transform:none">({days}/{date} = validity; a line starting [GST] shows only with GST)</span></label><textarea rows="4" data-f="terms">${E(F.terms)}</textarea></div>
@@ -79,6 +80,7 @@ A.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.tab){tab=d.tab;CF=null;draw();return}
  if(d.act==='add'){F.items.push({d:'',q:1,r:''});draw()}
+  else if(d.act==='addwork'){const w=d.work||'';const i=F.items.findIndex(x=>!x.d&&!x.r);if(i>=0)F.items[i]={d:w,q:1,r:''};else F.items.push({d:w,q:1,r:''});F.unit='m²';draw()}
  else if(d.act==='del'){F.items.splice(+d.i,1);if(!F.items.length)F.items.push({d:'',q:1,r:''});draw()}
  else if(d.act==='gen')gen();
  else if(d.act==='view')show(D.docs.find(x=>x.id===d.id));
@@ -116,7 +118,7 @@ async function render(d){
  const S=(w,s,c)=>{x.font=w+' '+s+'px '+FF;x.fillStyle=c||'#1b2433'},T=(t,a,b,al)=>{x.textAlign=al||'left';x.fillText(t,a,b)};
  const wr=(t,w)=>{const o=[];String(t||'').split('\n').forEach(p=>{let l='';p.split(/\s+/).forEach(wd=>{const tt=l?l+' '+wd:wd;if(x.measureText(tt).width>w&&l){o.push(l);l=wd}else l=tt});o.push(l)});return o};
  np();let hx=M,hh=0;
- const logoSrc=d.logo||co.logo;if(logoSrc){try{const im=await new Promise((o,n)=>{const i=new Image();i.onload=()=>o(i);i.onerror=n;i.src=logoSrc});const sz=d.logoSize||co.logoSize||'normal',boxW=sz==='xxl'?480:sz==='xl'?400:sz==='large'?320:sz==='small'?180:260,boxH=sz==='xxl'?280:sz==='xl'?230:sz==='large'?180:sz==='small'?100:145,scale=Math.min(boxW/im.width,boxH/im.height),lw=im.width*scale,lh=im.height*scale;x.drawImage(im,M,y+(boxH-lh)/2,lw,lh);hx=M+boxW+24;hh=boxH}catch(e){}}
+ const logoSrc=d.logo||co.logo;if(logoSrc){try{const im=await new Promise((o,n)=>{const i=new Image();i.onload=()=>o(i);i.onerror=n;i.src=logoSrc});const sz=d.logoSize||co.logoSize||'normal',boxW=sz==='xxl'?480:sz==='xl'?400:sz==='large'?320:sz==='small'?180:260,boxH=sz==='xxl'?280:sz==='xl'?230:sz==='large'?180:sz==='small'?100:145,scale=Math.min(boxW/im.width,boxH/im.height),lw=im.width*scale,lh=im.height*scale;x.drawImage(im,M,y+(boxH-lh)/2,lw,lh);hx=M+lw+32;hh=boxH}catch(e){}}
  const cw=PW-M-hx-340;let yy=y;
  if(co.name){S('800',42,'#12306b');wr(co.name,cw).forEach(l=>{T(l,hx,yy);yy+=52})}
  S('500',25,'#444');[co.owner&&'Owner: '+co.owner,co.addr,co.phone&&'Ph: '+co.phone,co.email&&'Email: '+co.email,co.gst&&'GSTIN: '+co.gst].filter(Boolean).forEach(t=>wr(t,cw).forEach(l=>{T(l,hx,yy);yy+=33}));
