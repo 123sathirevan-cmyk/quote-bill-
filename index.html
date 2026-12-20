@@ -32,6 +32,8 @@ input,select,textarea{font:inherit;width:100%;padding:9px 10px;border:1px solid 
 </style></head><body><div id="app"></div><div id="ov"></div><div id="toast"></div>
 <script>
 const $=s=>document.querySelector(s),A=$('#app');
+window.addEventListener('error',e=>{try{A.innerHTML='<div style="margin:24px;padding:20px;background:#fff0f0;color:#7b1717;border-radius:12px"><h2>Quote Bill could not start</h2><p>Please close and reopen the app. If this message remains, send this error to support:</p><pre style="white-space:pre-wrap">'+String(e.message||'Unknown error')+'</pre><button onclick="location.reload()">Try again</button></div>'}catch(_){}});
+window.addEventListener('unhandledrejection',e=>{try{A.innerHTML='<div style="margin:24px;padding:20px;background:#fff0f0;color:#7b1717;border-radius:12px"><h2>Quote Bill startup error</h2><p>'+String(e.reason&&e.reason.message||e.reason||'Unknown error')+'</p><button onclick="location.reload()">Try again</button></div>'}catch(_){}});
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let D={cos:[],cus:[],docs:[]};
 try{D=Object.assign(D,JSON.parse(localStorage.getItem('qb1')||'{}'))}catch(e){}
