@@ -143,8 +143,19 @@ async function show(d){
  const o=$('#ov');o.innerHTML='<div class="ov"><div class="tb"><button class="p" id="dlb">⬇ Download PDF</button><button id="clb">Close</button></div><p style="text-align:center;color:var(--mu)">Preparing…</p></div>';
  $('#clb').onclick=()=>o.innerHTML='';const pg=await render(d);
  o.querySelector('p').remove();pg.forEach(c=>{const i=new Image();i.src=c.toDataURL('image/jpeg',.85);o.firstChild.appendChild(i)});
- $('#dlb').onclick=async()=>{try{const js=[];for(const c of pg)js.push(await jpg(c,.92));const bl=mkPdf(js),dl=window.claude&&await claude.use('downloads');if(!dl){msg('Download is not available here');return}
-  await dl.save({filename:(d.no+(d.cust.name?'-'+d.cust.name:'')).replace(/[^\w\u0B80-\u0BFF-]+/g,'_')+'.pdf',data:new Uint8Array(await bl.arrayBuffer())})}catch(e){if(!e||e.code!=='declined')msg('Could not save the file')}}}
+ $('#dlb').onclick=async()=>{try{
+  const js=[];for(const c of pg)js.push(await jpg(c,.92));
+  const bl=mkPdf(js);
+  const filename=(d.no+(d.cust.name?'-'+d.cust.name:'')).replace(/[^\\w\\u0B80-\\u0BFF-]+/g,'_')+'.pdf';
+  const file=new File([bl],filename,{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:filename});return}catch(e){if(e&&e.name==='AbortError')return}
+  }
+  const url=URL.createObjectURL(bl),a=document.createElement('a');
+  a.href=url;a.download=filename;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  msg('PDF download started. Check Downloads.');
+ }catch(e){console.error(e);msg('PDF download failed. Please try again.')}}}
 async function gen(){
  const co=D.cos.find(c=>c.id===F.co),items=F.items.filter(x=>x.d||x.r).map(x=>({d:x.d,q:+x.q||0,r:+x.r||0})),t=TY[F.type],h=co||D;
  h.seq=h.seq||{};h.seq[t]=(h.seq[t]||0)+1;const nm=F.cust.name.trim();
