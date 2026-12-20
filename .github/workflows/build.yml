@@ -19,8 +19,13 @@ jobs:
         run: mkdir -p www && cp index.html www/index.html
       - name: Install dependencies
         run: npm install
+      - name: Convert launcher logo to PNG
+        run: |
+          node -e "require('sharp')('assets/icon.svg').png().toFile('assets/icon.png').then(()=>console.log('Launcher logo PNG created'))"
       - name: Create Android project
         run: npx cap add android
+      - name: Generate Android launcher icons
+        run: npx capacitor-assets generate --android
       - name: Sync Capacitor
         run: npx cap sync android
       - name: Build APK
