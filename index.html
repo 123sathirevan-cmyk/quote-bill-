@@ -97,7 +97,7 @@ function vCos(){
  <label>Quotation terms &amp; conditions</label><textarea rows="4" data-cf="qterms" placeholder="${E(DQ)}">${E(CF.qterms)}</textarea><label>Invoice / Bill terms &amp; conditions</label><textarea rows="4" data-cf="iterms" placeholder="${E(DI)}">${E(CF.iterms)}</textarea>
  <div class="r" style="margin-top:12px"><button data-act="cancel">Cancel</button><button class="p" data-act="saveco">Save</button></div>${CF.id?`<button class="d" style="width:100%;margin-top:10px" data-act="delco" data-id="${CF.id}">${confirmId===CF.id?'Sure? Tap again':'Delete company'}</button>`:''}</div>`;
  return `<div class="c"><button class="p" data-act="addco" style="width:100%">＋ Add company</button></div><div class="c">${D.cos.map(c=>`<div class="row"><div><b>${E(c.name)||'(no name)'}</b><small>${E([c.owner,c.phone,c.email].filter(Boolean).join(' · '))}</small></div><button data-act="editco" data-id="${c.id}">Edit</button></div>`).join('')||'<p style="color:var(--mu)">No companies yet</p>'}</div>`}
-function logo(f){if(!f)return;const i=new Image();i.onload=()=>{const max=700,k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.width*k));c.height=Math.max(1,Math.round(i.height*k));const z=c.getContext('2d');z.drawImage(i,0,0,c.width,c.height);try{const im=z.getImageData(0,0,c.width,c.height),p=im.data;for(let j=0;j<p.length;j+=4){if(p[j]>246&&p[j+1]>246&&p[j+2]>246)p[j+3]=0;}z.putImageData(im,0,0)}catch(e){}CF.logo=c.toDataURL('image/png');draw()};i.src=URL.createObjectURL(f)}
+function logo(f){if(!f)return;const i=new Image();i.onload=()=>{const max=900,k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.width*k));c.height=Math.max(1,Math.round(i.height*k));const z=c.getContext('2d');z.drawImage(i,0,0,c.width,c.height);let im;try{im=z.getImageData(0,0,c.width,c.height);const p=im.data;let minX=c.width,minY=c.height,maxX=-1,maxY=-1;for(let yy=0;yy<c.height;yy++)for(let xx=0;xx<c.width;xx++){const j=(yy*c.width+xx)*4;if(p[j]>246&&p[j+1]>246&&p[j+2]>246)p[j+3]=0;if(p[j+3]>12){if(xx<minX)minX=xx;if(xx>maxX)maxX=xx;if(yy<minY)minY=yy;if(yy>maxY)maxY=yy}}z.putImageData(im,0,0);if(maxX>=minX&&maxY>=minY){const pad=8,sx=Math.max(0,minX-pad),sy=Math.max(0,minY-pad),ex=Math.min(c.width,maxX+pad+1),ey=Math.min(c.height,maxY+pad+1),crop=document.createElement('canvas');crop.width=ex-sx;crop.height=ey-sy;crop.getContext('2d').drawImage(c,sx,sy,crop.width,crop.height);CF.logo=crop.toDataURL('image/png')}else CF.logo=c.toDataURL('image/png')}catch(e){CF.logo=c.toDataURL('image/png')}draw()};i.src=URL.createObjectURL(f)}
 function vCus(){return `<div class="c"><h2>Add customer</h2><input id="cn" placeholder="Name"><div class="r" style="margin-top:6px"><input id="ca" placeholder="Address"><input id="cp" placeholder="Phone"></div><button class="p" data-act="addcu" style="margin-top:8px">Add</button></div><div class="c">${D.cus.map(c=>`<div class="row"><div><b>${E(c.name)}</b><small>${E([c.addr,c.phone].filter(Boolean).join(' · '))}</small></div><button class="d" data-act="delcu" data-id="${c.id}">Delete</button></div>`).join('')||'<p style="color:var(--mu)">Customers are saved automatically from documents</p>'}</div>`}
 
 /* ---- PDF ---- */
@@ -110,7 +110,7 @@ async function render(d){
  const S=(w,s,c)=>{x.font=w+' '+s+'px '+FF;x.fillStyle=c||'#1b2433'},T=(t,a,b,al)=>{x.textAlign=al||'left';x.fillText(t,a,b)};
  const wr=(t,w)=>{const o=[];String(t||'').split('\n').forEach(p=>{let l='';p.split(/\s+/).forEach(wd=>{const tt=l?l+' '+wd:wd;if(x.measureText(tt).width>w&&l){o.push(l);l=wd}else l=tt});o.push(l)});return o};
  np();let hx=M,hh=0;
- const logoSrc=d.logo||co.logo;if(logoSrc){try{const im=await new Promise((o,n)=>{const i=new Image();i.onload=()=>o(i);i.onerror=n;i.src=logoSrc});let boxW=210,boxH=112,scale=Math.min(boxW/im.width,boxH/im.height),lw=im.width*scale,lh=im.height*scale;x.drawImage(im,M,y+(boxH-lh)/2,lw,lh);hx=M+boxW+24;hh=boxH}catch(e){}}
+ const logoSrc=d.logo||co.logo;if(logoSrc){try{const im=await new Promise((o,n)=>{const i=new Image();i.onload=()=>o(i);i.onerror=n;i.src=logoSrc});let boxW=260,boxH=155,scale=Math.min(boxW/im.width,boxH/im.height),lw=im.width*scale,lh=im.height*scale;x.drawImage(im,M,y+(boxH-lh)/2,lw,lh);hx=M+boxW+24;hh=boxH}catch(e){}}
  const cw=PW-M-hx-340;let yy=y;
  if(co.name){S('800',42,'#12306b');wr(co.name,cw).forEach(l=>{T(l,hx,yy);yy+=52})}
  S('500',25,'#444');[co.owner&&'Owner: '+co.owner,co.addr,co.phone&&'Ph: '+co.phone,co.email&&'Email: '+co.email,co.gst&&'GSTIN: '+co.gst].filter(Boolean).forEach(t=>wr(t,cw).forEach(l=>{T(l,hx,yy);yy+=33}));
@@ -144,18 +144,23 @@ async function show(d){
  $('#clb').onclick=()=>o.innerHTML='';const pg=await render(d);
  o.querySelector('p').remove();pg.forEach(c=>{const i=new Image();i.src=c.toDataURL('image/jpeg',.85);o.firstChild.appendChild(i)});
  $('#dlb').onclick=async()=>{try{
+  const btn=$('#dlb');btn.disabled=true;btn.textContent='Preparing PDF…';
   const js=[];for(const c of pg)js.push(await jpg(c,.92));
   const bl=mkPdf(js);
   const filename=(d.no+(d.cust.name?'-'+d.cust.name:'')).replace(/[^\\w\\u0B80-\\u0BFF-]+/g,'_')+'.pdf';
-  const file=new File([bl],filename,{type:'application/pdf'});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){
-    try{await navigator.share({files:[file],title:filename});return}catch(e){if(e&&e.name==='AbortError')return}
+  const cap=window.Capacitor,plugins=cap&&cap.Plugins,fs=plugins&&plugins.Filesystem,sh=plugins&&plugins.Share;
+  if(cap&&cap.isNativePlatform&&cap.isNativePlatform()&&fs){
+    const reader=new FileReader(),data=await new Promise((resolve,reject)=>{reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=reject;reader.readAsDataURL(bl)});
+    const saved=await fs.writeFile({path:filename,data, directory:'DOCUMENTS', recursive:true});
+    if(sh&&saved.uri){try{await sh.share({title:'Save PDF',text:'PDF created: '+filename,files:[saved.uri],dialogTitle:'Save or share PDF'});msg('PDF saved. Use Save to Downloads in the share menu if needed.')}catch(e){msg('PDF saved in Documents: '+filename)}}else{msg('PDF saved in Documents: '+filename)}
+    btn.disabled=false;btn.textContent='⬇ Download PDF';return;
   }
   const url=URL.createObjectURL(bl),a=document.createElement('a');
   a.href=url;a.download=filename;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),60000);
-  msg('PDF download started. Check Downloads.');
- }catch(e){console.error(e);msg('PDF download failed. Please try again.')}}}
+  msg('PDF download requested. If no file appears, use the share/save option.');
+  btn.disabled=false;btn.textContent='⬇ Download PDF';
+ }catch(e){console.error(e);const btn=$('#dlb');if(btn){btn.disabled=false;btn.textContent='⬇ Download PDF'}msg('Could not save PDF. Try Share/Save or check app storage permission.')}}}
 async function gen(){
  const co=D.cos.find(c=>c.id===F.co),items=F.items.filter(x=>x.d||x.r).map(x=>({d:x.d,q:+x.q||0,r:+x.r||0})),t=TY[F.type],h=co||D;
  h.seq=h.seq||{};h.seq[t]=(h.seq[t]||0)+1;const nm=F.cust.name.trim();
